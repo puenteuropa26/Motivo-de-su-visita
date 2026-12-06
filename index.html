@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Motivo de su visita?; — Frontera de Andalucía</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/booth.css" />
+    <link rel="stylesheet" href="styles/documents.css" />
+    <link rel="stylesheet" href="styles/screens.css" />
+</head>
+<body>
+    <div id="game-viewport">
+    <div id="game-stage">
+
+        <section id="screen-title" class="game-screen active">
+        <div class="title-bg">
+            <div class="title-badge">MINISTERIO DE ADMISIONES DE ANDALUCÍA</div>
+            <h1 class="title-logo">Motivo de su visita?</h1>
+            <p class="title-subtitle">Frontera Norte de Andalucía · 1 de Diciembre de 1986</p>
+            <div class="title-art-frame">
+            <img src="assets/images/general/intro/Intro0.png" alt="Cabina fronteriza" />
+            </div>
+            <div class="title-actions">
+            <button id="btn-new-game" type="button" class="retro-btn primary">NUEVA PARTIDA</button>
+            <button id="btn-continue-game" type="button" class="retro-btn hidden">CONTINUAR DÍA <span id="continue-day-num">1</span></button>
+            <button id="btn-how-to-play" type="button" class="retro-btn">INSTRUCCIONES</button>
+            </div>
+            <p class="title-footer">Control de pasaportes, normativa y decisiones morales</p>
+        </div>
+        </section>
+
+        <div id="modal-howto" class="overlay-modal hidden">
+        <div class="modal-card">
+            <h2>MANUAL RÁPIDO DEL INSPECTOR</h2>
+            <ol class="howto-list">
+            <li>Pulsa el altavoz <strong>¡SIGUIENTE!</strong> para llamar al próximo viajero.</li>
+            <li>Arrastra sus papeles sobre el escritorio y consulta el <strong>Reglamento</strong> (pestañas REGLAS, REGIONES, DOCS).</li>
+            <li>Pulsa <strong>INSPECCIONAR (!)</strong> o la tecla <code>ESPACIO</code> y haz clic en <strong>dos datos contradictorios</strong> (ej. fecha caducada + reloj, ciudad + lista de regiones, foto + persona) para interrogar o detener.</li>
+            <li>Abre la barra de <strong>SELLOS</strong> a la derecha, coloca la página de <strong>VISADO</strong> del pasaporte bajo el sello verde (<strong>APROBADO</strong>) o rojo (<strong>DENEGADO</strong>) y haz clic para estampar.</li>
+            <li>Arrastra los documentos de vuelta a la <strong>ventanilla</strong> (o pulsa <strong>Devolver</strong>) para cerrar el trámite.</li>
+            <li>Al final del día, administra tu salario entre <strong>Alquiler, Comida, Calefacción y Medicina</strong> para que tu familia sobreviva los 5 días.</li>
+            </ol>
+            <button id="btn-close-howto" type="button" class="retro-btn primary">ENTENDIDO</button>
+        </div>
+        </div>
+
+        <section id="screen-morning" class="game-screen">
+        <div class="morning-layout">
+            <div class="morning-header">
+            <span id="morning-day-label">DÍA 1 — 01.12.86</span>
+            <span>LA VOZ DE DESPEÑAPERROS</span>
+            </div>
+            <div class="newspaper-card">
+            <div class="news-masthead">BOLETÍN OFICIAL DE FRONTERA</div>
+            <h2 id="morning-headline">REAPERTURA DEL PASO DE DESPEÑAPERROS</h2>
+            <p id="morning-summary"></p>
+            <div class="morning-directives-box">
+                <h3>ÓRDENES DEL MINISTERIO PARA HOY:</h3>
+                <ul id="morning-directives"></ul>
+            </div>
+            </div>
+            <div class="morning-footer">
+            <button id="btn-start-shift" type="button" class="retro-btn primary">ABRIR CABINA (09:00)</button>
+            </div>
+        </div>
+        </section>
+
+        <section id="screen-booth" class="game-screen">
+
+        <header id="exterior-zone">
+            <div id="exterior-queue"></div>
+            <div id="hud-top-left" class="hud-panel">
+            <div class="hud-day" id="hud-day">DÍA 1</div>
+            <div class="hud-date" id="hud-date"
+                    data-inspect-key="booth:clock"
+                    data-inspect-label="Fecha de hoy">01.12.86</div>
+            <div class="hud-clock" id="hud-clock">09:00</div>
+            </div>
+            <div id="hud-top-right" class="hud-panel">
+            <div class="hud-stat">CRÉDITOS: <strong id="hud-credits">20</strong></div>
+            <div class="hud-stat">COLA: <strong id="hud-queue">6</strong></div>
+            <div class="hud-stat">MULTAS: <strong id="hud-citations">0</strong></div>
+            <button id="btn-mute" type="button" class="hud-mini-btn" title="Silenciar / Activar sonido">🔊</button>
+            </div>
+        </header>
+
+
+        <main id="workspace">
+
+            <aside id="booth-column">
+            <div id="booth-window">
+                <div id="booth-height-ruler"
+                    data-inspect-key="booth:height"
+                    data-inspect-label="Estatura en cabina"></div>
+
+                <canvas id="booth-portrait-canvas"
+                        width="300" height="240"
+                        data-inspect-key="booth:traveler"
+                        data-inspect-label="Solicitante en cabina"></canvas>
+
+                <div id="booth-shutter">
+                <div class="shutter-sign">CABINA CERRADA<br><small>Pulsa el altavoz para llamar</small></div>
+                </div>
+
+                <div id="booth-transcript"
+                    class="hidden"
+                    data-inspect-key="booth:traveler"
+                    data-inspect-label="Solicitante en cabina">
+                <div id="transcript-lines"></div>
+                </div>
+
+                <div id="booth-return-zone" title="Arrastra aquí los documentos para devolverlos">
+                <span>DEVOLVER DOCUMENTOS AQUÍ</span>
+                </div>
+
+                <button id="btn-return-docs" type="button" class="give-docs-btn hidden" title="Devolver documentos al viajero">
+                <img src="assets/images/es/GiveIcon.png" alt="Devolver" />
+                <span>ENTREGAR</span>
+                </button>
+            </div>
+
+
+            <div id="booth-console">
+                <button id="btn-inspect" type="button" class="console-inspect-btn" title="Modo Inspección (Espacio)">
+                <img src="assets/images/general/InspectButtonOpen.png" alt="Inspeccionar" />
+                <span>INSPEC.</span>
+                </button>
+
+                <button id="btn-next-traveler" type="button" class="console-speaker-btn" title="Llamar al siguiente viajero">
+                <span>¡SIGUIENTE!</span>
+                </button>
+
+                <div id="booth-scale"
+                    data-inspect-key="booth:scale"
+                    data-inspect-label="Báscula de cabina">
+                <span id="scale-value">--</span>
+                </div>
+            </div>
+
+
+            <div id="booth-tools-bar">
+                <button id="btn-interrogate" type="button" class="tool-btn" disabled>INTERROGAR</button>
+                <button id="btn-scan" type="button" class="tool-btn" disabled>ESCANEAR</button>
+                <button id="btn-fingerprint" type="button" class="tool-btn" disabled>HUELLAS</button>
+                <button id="btn-detain" type="button" class="tool-btn danger" disabled>DETENER</button>
+            </div>
+            </aside>
+
+
+            <section id="desk-surface"
+                    data-inspect-key="desk:empty"
+                    data-inspect-label="Mostrador vacío (sin documento)">
+            <div id="inspect-status-bar" class="inspect-status-bar"></div>
+            <div id="guard-banner" class="guard-banner hidden"></div>
+
+
+            <div id="stamp-bar">
+                <button id="btn-toggle-stamps" type="button" class="stamp-bar-handle" title="Abrir/cerrar sellos">
+                <span>SELLOS</span>
+                </button>
+                <div class="stamp-bar-body">
+                <div class="stamp-bar-header">COLOQUE EL VISADO BAJO EL SELLO</div>
+                <div class="stamp-slots">
+                    <button id="btn-stamp-approve" type="button" class="stamp-pad stamp-approve" title="Sellar APROBADO">
+                    <img src="assets/images/es/StampBotApproved.png" alt="Aprobado" />
+                    </button>
+                    <button id="btn-stamp-deny" type="button" class="stamp-pad stamp-deny" title="Sellar DENEGADO">
+                    <img src="assets/images/es/StampBotDenied.png" alt="Denegado" />
+                    </button>
+                </div>
+                <div class="stamp-hint"></div>
+                </div>
+            </div>
+            </section>
+        </main>
+
+
+        <div id="scanner-modal" class="overlay-modal hidden">
+            <div class="modal-card scanner-modal-body"></div>
+        </div>
+        </section>
+
+
+        <section id="screen-night" class="game-screen">
+        <div class="night-layout">
+            <h2>FIN DE JORNADA — <span id="night-day-label">DÍA 1</span></h2>
+            <div class="night-grid">
+            <div class="ledger-card">
+                <h3>BALANCE ECONÓMICO</h3>
+                <div id="night-ledger-rows" class="ledger-rows"></div>
+            </div>
+            <div class="family-card">
+                <h3>ESTADO DE TU FAMILIA</h3>
+                <div id="night-family-rows" class="family-rows"></div>
+            </div>
+            </div>
+            <div class="night-footer">
+            <button id="btn-next-day" type="button" class="retro-btn primary">SIGUIENTE DÍA</button>
+            </div>
+        </div>
+        </section>
+
+
+        <section id="screen-ending" class="game-screen">
+        <div class="ending-card">
+            <div id="ending-badge" class="ending-badge">FINAL</div>
+            <h2 id="ending-title">TÍTULO DEL FINAL</h2>
+            <p id="ending-desc"></p>
+            <div id="ending-stats" class="ending-stats"></div>
+            <div class="ending-actions">
+            <button id="btn-restart-game" type="button" class="retro-btn primary">VOLVER A JUGAR</button>
+            </div>
+        </div>
+        </section>
+
+    </div>
+    </div>
+
+    <script type="module" src="scripts/app.js"></script>
+</body>
+</html>
