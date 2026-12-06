@@ -1,0 +1,111 @@
+{
+  "checkpointName": "Paso Fronterizo de Despeñaperros",
+  "ministryName": "Ministerio de Admisiones de Andalucía (MDA)",
+  "startDate": "1986-12-01",
+  "economy": {
+    "startingCredits": 20,
+    "salaryPerCorrect": 5,
+    "freeCitationsPerDay": 2,
+    "citationPenalty": 5,
+    "dailyRent": 15,
+    "foodPerMember": 4,
+    "heatCost": 5,
+    "medicineCost": 5
+  },
+  "regions": [
+    {
+      "id": "ANDALUCIA",
+      "name": "Andalucía",
+      "passportSprite": "PassportInnerArstotzka.png",
+      "outerSprite": "PassportOuterArstotzka.png",
+      "paperColor": "#e3dcd0",
+      "badgeColor": "#45553d",
+      "cities": ["Sevilla", "Málaga", "Granada", "Córdoba"]
+    },
+    {
+      "id": "CASTILLA",
+      "name": "Castilla",
+      "passportSprite": "PassportInnerRepublia.png",
+      "outerSprite": "PassportOuterRepublia.png",
+      "paperColor": "#e7dfd3",
+      "badgeColor": "#594433",
+      "cities": ["Madrid", "Toledo", "Segovia"]
+    },
+    {
+      "id": "LEVANTE",
+      "name": "Levante",
+      "passportSprite": "PassportInnerKolechia.png",
+      "outerSprite": "PassportOuterKolechia.png",
+      "paperColor": "#e7dfd3",
+      "badgeColor": "#573241",
+      "cities": ["Valencia", "Alicante", "Murcia"]
+    },
+    {
+      "id": "LUSITANIA",
+      "name": "Lusitania",
+      "passportSprite": "PassportInnerObristan.png",
+      "outerSprite": "PassportOuterObristan.png",
+      "paperColor": "#e4dcd2",
+      "badgeColor": "#6e2c26",
+      "cities": ["Lisboa", "Oporto", "Coímbra"]
+    },
+    {
+      "id": "ESTRECHO",
+      "name": "Estrecho",
+      "passportSprite": "PassportInnerAntegria.png",
+      "outerSprite": "PassportOuterAntegria.png",
+      "paperColor": "#e7dfd3",
+      "badgeColor": "#334d34",
+      "cities": ["Gibraltar", "Ceuta", "Tánger"]
+    },
+    {
+      "id": "GALAICA",
+      "name": "Galaica",
+      "passportSprite": "PassportInnerUnitedFed.png",
+      "outerSprite": "PassportOuterUnitedFed.png",
+      "paperColor": "#e3ded8",
+      "badgeColor": "#304966",
+      "cities": ["Vigo", "Coruña", "Santiago"]
+    },
+    {
+      "id": "PIRINEA",
+      "name": "Pirinea",
+      "passportSprite": "PassportInnerImpor.png",
+      "outerSprite": "PassportOuterImpor.png",
+      "paperColor": "#e5ded2",
+      "badgeColor": "#375657",
+      "cities": ["Zaragoza", "Pamplona", "Huesca"]
+    }
+  ],
+  "fakeCities": [
+    "Triana Libre",
+    "Villabotijo",
+    "Albacete Norte",
+    "Puerto Perdido",
+    "Nueva Numancia"
+  ],
+  "validVaccines": [
+    "Fiebre del Estrecho",
+    "Tifus Ibérico",
+    "Cólera"
+  ],
+  "ruleDescriptions": {
+    "passportRequired": "Todo viajero debe presentar un pasaporte vigente con fotografía.",
+    "citizensOnly": "DÍA 1: Solo se permite la entrada a ciudadanos de ANDALUCÍA.",
+    "checkExpiry": "Todos los documentos deben estar dentro de su fecha de validez.",
+    "checkIssuingCity": "La ciudad emisora (EXP.) debe pertenecer a la región del pasaporte.",
+    "requireIdCard": "Los ciudadanos andaluces deben presentar su Tarjeta de Identidad (DNI).",
+    "requireEntryPermit": "Los extranjeros deben presentar un Permiso de Entrada válido.",
+    "requireWorkPass": "Quienes viajen por motivo de 'Trabajo' deben aportar Permiso de Trabajo.",
+    "requireVaccine": "Todo viajero debe presentar Certificado de Vacunación contra 'Fiebre del Estrecho'.",
+    "noContraband": "Prohibido portar armas o contrabando. Usar escáner si hay sospecha física o peso anómalo."
+  },
+  "denialReasons": [
+    { "id": "citizens_only", "label": "SOLO CIUDADANOS ANDALUCES" },
+    { "id": "expired", "label": "DOCUMENTO CADUCADO" },
+    { "id": "missing_doc", "label": "FALTA DOCUMENTACIÓN" },
+    { "id": "invalid_city", "label": "CIUDAD EMISORA INVÁLIDA" },
+    { "id": "data_mismatch", "label": "DISCREPANCIA DE DATOS" },
+    { "id": "contraband", "label": "CONTRABANDO / FALSIFICACIÓN" }
+  ]
+}

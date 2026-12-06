@@ -1,0 +1,78 @@
+{
+  "interrogations": {
+    "citizens_only": {
+      "inspector": "Hoy solo se permite la entrada a ciudadanos de Andalucía.",
+      "traveler": "Vaya... No me avisaron en la estación. ¿Seguro que no puede hacer una excepción?"
+    },
+    "expired": {
+      "inspector": "Este documento está caducado respecto a la fecha de hoy.",
+      "traveler": "¿Caducado? ¡Si juraría que lo renové la primavera pasada!"
+    },
+    "invalid_city": {
+      "inspector": "Esta ciudad emisora no figura en los registros oficiales de su región.",
+      "traveler": "¿Cómo que no existe? ¡Yo nací allí mismo, no me líe con su manual!"
+    },
+    "missing_doc": {
+      "inspector": "No ha presentado un pasaporte válido.",
+      "traveler": "Es que se me ha quedado en la mesilla de noche... ¡Fíese de mi palabra!"
+    },
+    "missing_permit": {
+      "inspector": "Como extranjero, necesita un Permiso de Entrada vigente.",
+      "traveler": "En la taquilla de fuera había tres horas de cola. Ayúdeme, por favor."
+    },
+    "missing_work_pass": {
+      "inspector": "Indica motivo laboral, pero falta el Permiso de Trabajo.",
+      "traveler": "Mi empresa en Sevilla me dijo que con el permiso normal bastaba..."
+    },
+    "missing_vaccine": {
+      "inspector": "Falta el Certificado de Vacunación contra la Fiebre del Estrecho.",
+      "traveler": "Estoy más sano que una manzana, inspector. No me pinché por miedo a las agujas."
+    },
+    "passport_num_mismatch": {
+      "inspector": "El número de pasaporte no coincide entre sus documentos.",
+      "traveler": "¡Será una errata del funcionario que escribió el permiso a máquina!"
+    },
+    "name_mismatch": {
+      "inspector": "El nombre de sus documentos no coincide.",
+      "traveler": "Es que a veces uso el apellido de mi madre, cosas del registro..."
+    },
+    "photo_mismatch": {
+      "inspector": "La fotografía del pasaporte no se parece a usted.",
+      "traveler": "Salgo fatal en las fotos de carné, y además me he cortado el pelo."
+    },
+    "weight_mismatch": {
+      "inspector": "La báscula marca un peso muy distinto al de su DNI.",
+      "traveler": "Llevo un abrigo muy grueso y algo de merienda... Nada ilegal."
+    },
+    "height_mismatch": {
+      "inspector": "Su estatura en cabina no coincide con la indicada en su DNI.",
+      "traveler": "Llevo botas con algo de tacón por la lluvia, inspector."
+    },
+    "contraband": {
+      "inspector": "El escáner muestra objetos ocultos bajo la ropa. ¡Guardias!",
+      "traveler": "¡Maldita sea! ¡No dispare, solo es un encargo!"
+    }
+  },
+  "verdicts": {
+    "approved": [
+      "Muchas gracias, inspector. Que tenga buen turno.",
+      "¡Así da gusto! ¡Viva Andalucía!",
+      "Dios se lo pague, buen viaje me espera."
+    ],
+    "denied": [
+      "Vaya pérdida de tiempo... Ya volveré con todo arreglado.",
+      "¡Esto es absurdo, burocracia de pacotilla!",
+      "Está bien, recogeré mis cosas..."
+    ],
+    "detained": [
+      "¡Eh, suéltenme! ¡Ha sido un malentendido!",
+      "¡Esto no quedará así!"
+    ]
+  },
+  "guardComments": {
+    "welcome": "Cabo Morales: Buenos días, inspector. Cola larga hoy en Despeñaperros. Mantenga los ojos abiertos.",
+    "detain": "Cabo Morales: ¡Recibido! Nos llevamos al sospechoso al calabozo.",
+    "contraband": "Cabo Morales: ¡Buen ojo con el escáner! Contrabando interceptado.",
+    "shiftEnd": "Suena la sirena de las 18:00. Fin del turno."
+  }
+}

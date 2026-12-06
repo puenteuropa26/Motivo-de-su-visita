@@ -1,0 +1,578 @@
+/* DESK DOCUMENTS & INSPECT MODE */
+
+.desk-doc {
+  position: absolute;
+  cursor: grab;
+  box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.55);
+  color: #26201b;
+  font-family: var(--font-retro);
+}
+
+.desk-doc.dragging {
+  cursor: grabbing;
+  box-shadow: 8px 12px 24px rgba(0, 0, 0, 0.75);
+}
+
+.doc-sprite-bg {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* INSPECT MODE HIGHLIGHTS */
+.inspect-mode [data-inspect-key] {
+  cursor: crosshair !important;
+  outline: 1px dashed rgba(242, 169, 68, 0.45);
+}
+
+.inspect-mode [data-inspect-key]:hover {
+  outline: 2px solid #ff5c4d;
+  background-color: rgba(255, 92, 77, 0.22);
+}
+
+.inspect-selected {
+  outline: 2px solid #ff2f1a !important;
+  background-color: rgba(255, 47, 26, 0.28) !important;
+}
+
+.doc-field {
+  position: absolute;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2a241f;
+  line-height: 1.1;
+}
+
+/* PASSPORT (260 x 324 -> 2x of 130x162) */
+.passport-visa-zone {
+  position: absolute;
+  left: 52px;
+  top: 40px;
+  width: 156px;
+  height: 76px;
+  pointer-events: none;
+}
+
+.passport-stamps-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.stamp-ink {
+  position: absolute;
+  width: 140px;
+  height: 60px;
+  background-size: 100% 100%;
+  image-rendering: pixelated;
+  opacity: 0.9;
+  transform: rotate(-3deg);
+}
+
+.stamp-ink.ink-approved {
+  background-image: url('../assets/images/es/InkApproved.png');
+}
+
+.stamp-ink.ink-denied {
+  background-image: url('../assets/images/es/InkDenied.png');
+}
+
+/* DEFAULT = ANDALUCIA (Arstotzka template) */
+.passport-region-banner {
+  position: absolute;
+  left: 144px;
+  top: 262px;
+  width: 102px;
+  height: 22px;
+  background: #e7dfd3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #4f463e;
+  z-index: 4;
+}
+
+.passport-photo-canvas {
+  position: absolute;
+  left: 16px;
+  top: 204px;
+  width: 78px;
+  height: 92px;
+  background: #928a84;
+  image-rendering: pixelated;
+  z-index: 3;
+}
+
+.passport-fields {
+  position: absolute;
+  left: 136px;
+  top: 199px;
+  width: 116px;
+  height: 60px;
+  z-index: 4;
+}
+
+.passport-birth { top: 2px; left: 0; }
+.passport-sex { top: 16px; left: 0; }
+.passport-city { top: 30px; left: 0; font-size: 10px; }
+.passport-expiry { top: 44px; left: 0; }
+
+.passport-fullname {
+  left: 16px;
+  top: 183px;
+  font-size: 10.5px;
+  background: rgba(231, 223, 211, 0.88);
+  padding: 0 3px;
+  z-index: 4;
+}
+
+.passport-number {
+  right: 16px;
+  bottom: 9px;
+  font-size: 10.5px;
+  z-index: 4;
+}
+
+/* CASTILLA (Republia template: photo RIGHT, fields LEFT) */
+.region-castilla .passport-region-banner {
+  left: 12px;
+  top: 264px;
+  width: 136px;
+  height: 26px;
+  background: #e7dfd3;
+}
+.region-castilla .passport-photo-canvas {
+  left: 170px;
+  top: 198px;
+}
+.region-castilla .passport-fields {
+  left: 56px;
+  top: 198px;
+}
+
+/* LEVANTE (Kolechia template: photo LEFT, fields RIGHT) */
+.region-levante .passport-region-banner {
+  left: 116px;
+  top: 174px;
+  width: 130px;
+  height: 20px;
+  background: #e7dfd3;
+}
+.region-levante .passport-fullname {
+  top: 190px;
+}
+
+/* LUSITANIA (Obristan template: photo RIGHT, fields LEFT on gray box) */
+.region-lusitania .passport-region-banner {
+  left: 50px;
+  top: 172px;
+  width: 160px;
+  height: 20px;
+  background: #9c9288;
+  color: #f4eee6;
+}
+.region-lusitania .passport-photo-canvas {
+  left: 168px;
+  top: 208px;
+}
+.region-lusitania .passport-fields {
+  left: 54px;
+  top: 210px;
+}
+.region-lusitania .passport-fields .doc-field {
+  color: #f5efe6;
+}
+.region-lusitania .passport-fullname {
+  top: 194px;
+}
+
+/* ESTRECHO (Antegria template: photo RIGHT, fields LEFT) */
+.region-estrecho .passport-region-banner {
+  left: 16px;
+  top: 174px;
+  width: 132px;
+  height: 24px;
+  background: #e7dfd3;
+}
+.region-estrecho .passport-photo-canvas {
+  left: 166px;
+  top: 176px;
+}
+.region-estrecho .passport-fields {
+  left: 56px;
+  top: 204px;
+}
+.region-estrecho .passport-fullname {
+  top: 292px;
+}
+
+/* GALAICA (UnitedFed template: photo LEFT, fields RIGHT) */
+.region-galaica .passport-region-banner {
+  left: 64px;
+  top: 174px;
+  width: 132px;
+  height: 20px;
+  background: #e3ded8;
+}
+.region-galaica .passport-photo-canvas {
+  left: 16px;
+  top: 212px;
+}
+.region-galaica .passport-fields {
+  left: 136px;
+  top: 208px;
+}
+.region-galaica .passport-fullname {
+  top: 196px;
+}
+
+/* PIRINEA (Impor template: photo LEFT, fields RIGHT) */
+.region-pirinea .passport-region-banner {
+  left: 18px;
+  top: 286px;
+  width: 102px;
+  height: 20px;
+  background: #e5ded2;
+}
+.region-pirinea .passport-photo-canvas {
+  left: 18px;
+  top: 192px;
+}
+.region-pirinea .passport-fields {
+  left: 136px;
+  top: 192px;
+}
+.region-pirinea .passport-fullname {
+  top: 172px;
+}
+
+.passport-region-banner.is-fake {
+  background: #f2d594 !important;
+  color: #70231c !important;
+  border: 1px dashed #70231c;
+}
+
+/* ENTRY PERMIT (264 x 354) */
+.permit-country-patch {
+  position: absolute;
+  left: 72px;
+  top: 12px;
+  width: 120px;
+  height: 22px;
+  background: #d7dfbe;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #5b5346;
+  letter-spacing: 1px;
+}
+
+.permit-body-patch {
+  position: absolute;
+  left: 26px;
+  top: 102px;
+  width: 212px;
+  height: 36px;
+  background: #d7dfbe;
+  font-size: 11px;
+  line-height: 1.25;
+  color: #4f483d;
+}
+
+.permit-name { left: 32px; top: 154px; font-size: 13px; }
+.permit-passport { left: 32px; top: 208px; font-size: 12px; }
+.permit-purpose { left: 108px; top: 244px; }
+.permit-duration { left: 108px; top: 268px; }
+.permit-expiry { left: 108px; top: 292px; }
+
+/* ID CARD (252 x 142) */
+.idcard-header-patch {
+  position: absolute;
+  left: 16px;
+  top: 5px;
+  width: 220px;
+  height: 14px;
+  background: #dfd1f0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #5a5068;
+}
+
+.idcard-photo-canvas {
+  position: absolute;
+  left: 14px;
+  top: 42px;
+  width: 68px;
+  height: 78px;
+  background: #b1a3c4;
+  image-rendering: pixelated;
+}
+
+.idcard-city {
+  left: 14px;
+  top: 22px;
+  font-size: 10px;
+  color: #ede6f5;
+}
+
+.idcard-name {
+  left: 98px;
+  top: 46px;
+  font-size: 11px;
+  background: rgba(223, 209, 240, 0.9);
+  padding: 1px 3px;
+}
+
+.idcard-birth { left: 138px; top: 76px; font-size: 10px; }
+.idcard-height { left: 138px; top: 96px; font-size: 10px; }
+.idcard-weight { left: 138px; top: 116px; font-size: 10px; }
+
+/* WORK PASS (250 x 230) */
+.work-name { left: 66px; top: 116px; }
+.work-field { left: 66px; top: 142px; }
+.work-until { left: 66px; top: 166px; }
+
+/* VACCINE CERT (240 x 278) */
+.vac-name { left: 34px; top: 94px; font-size: 12px; }
+.vac-num { left: 62px; top: 120px; }
+.vac-date { left: 38px; top: 172px; font-size: 10px; }
+.vac-type { left: 110px; top: 172px; font-size: 10px; }
+
+/* DIPLOMATIC AUTH (260 x 346) */
+.diplo-region { left: 66px; top: 8px; font-size: 12px; }
+.diplo-agent { left: 96px; top: 158px; font-size: 10px; }
+.diplo-passport { left: 104px; top: 180px; font-size: 10px; }
+
+.diplo-seal-badge {
+  position: absolute;
+  left: 38px;
+  top: 262px;
+  width: 188px;
+  padding: 6px;
+  border: 2px solid;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* BULLETIN (260 x 346) */
+.bulletin-content {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 44px;
+  bottom: 20px;
+  padding: 6px 8px;
+  background: #ece6d7;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow-y: auto;
+}
+
+.bulletin-date {
+  font-size: 10px;
+  font-weight: 700;
+  color: #6b1d1d;
+  margin-bottom: 4px;
+}
+
+.bulletin-content h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+
+.bulletin-news {
+  margin: 0 0 8px;
+  font-size: 10px;
+  color: #403830;
+}
+
+.bulletin-divider {
+  font-size: 10px;
+  font-weight: 700;
+  border-top: 1px solid #6b6156;
+  border-bottom: 1px solid #6b6156;
+  padding: 2px 0;
+  margin-bottom: 6px;
+}
+
+.bulletin-list {
+  margin: 0;
+  padding-left: 14px;
+  font-size: 10px;
+}
+
+.bulletin-list li {
+  margin-bottom: 4px;
+}
+
+/* CITATION (310 x 136) */
+.citation-body {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 38px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.citation-msg {
+  font-weight: 700;
+  color: #381818;
+  line-height: 1.3;
+}
+
+.citation-penalty {
+  text-align: center;
+  font-weight: 700;
+  font-size: 11px;
+  color: #4e423d;
+}
+
+.citation-penalty.has-fine {
+  color: #9e1b1b;
+}
+
+/* SECRET NOTE (264 x 280) */
+.secret-note-body {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 66px;
+  bottom: 20px;
+  color: #e9dfd1;
+  font-size: 11px;
+}
+
+.secret-note-emblem {
+  text-align: center;
+  font-weight: 700;
+  color: #f0b95b;
+  margin-bottom: 6px;
+}
+
+.secret-note-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 11px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed #82786d;
+  padding-bottom: 4px;
+}
+
+.secret-note-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--font-retro);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* RULEBOOK (410 x 266) */
+.rulebook-cover-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #666957 0 6px,
+    #dcd4b4 6px 200px,
+    #453f37 200px 210px,
+    #dcd4b4 210px 404px,
+    #666957 404px 410px
+  );
+  border: 3px solid #2b2520;
+  pointer-events: none;
+}
+
+.rulebook-tabs {
+  position: absolute;
+  top: -22px;
+  left: 18px;
+  display: flex;
+  gap: 6px;
+}
+
+.rb-tab {
+  font-family: var(--font-retro);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  background: #5c5349;
+  color: #e6dccb;
+  border: 2px solid #2b2520;
+  border-bottom: none;
+  cursor: pointer;
+}
+
+.rb-tab.active {
+  background: #dcd4b4;
+  color: #26201b;
+}
+
+.rulebook-pages {
+  position: absolute;
+  inset: 14px 14px 14px 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  pointer-events: auto;
+}
+
+.rb-page {
+  overflow-y: auto;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #2b2520;
+  padding-right: 4px;
+}
+
+.rb-title {
+  font-weight: 700;
+  font-size: 11px;
+  border-bottom: 2px solid #595244;
+  margin-bottom: 6px;
+  padding-bottom: 2px;
+}
+
+.rb-subtitle {
+  font-size: 9.5px;
+  color: #5c5446;
+  margin-bottom: 6px;
+}
+
+.rb-rule {
+  margin-bottom: 6px;
+  padding: 2px 3px;
+}
+
+.rb-rule.rb-highlight {
+  background: rgba(156, 40, 40, 0.14);
+  font-weight: 700;
+}
+
+.rb-region {
+  margin-bottom: 7px;
+  padding: 3px 4px;
+  background: rgba(89, 82, 68, 0.1);
+}
+
+.rb-region strong {
+  display: block;
+  font-size: 10.5px;
+}
+
+.rb-region span {
+  font-size: 10px;
+}

@@ -1,0 +1,174 @@
+{
+  "days": [
+    {
+      "day": 1,
+      "dateDisplay": "01.12.86",
+      "dateIso": "1986-12-01",
+      "shiftDurationSeconds": 110,
+      "headline": "REAPERTURA DEL PASO DE DESPEÑAPERROS",
+      "newsSummary": "Tras dos años de cierre tras el Tratado de Córdoba, Andalucía reabre su frontera norte bajo estricto control del Ministerio de Admisiones.",
+      "bulletinDirectives": [
+        "Todo solicitante debe presentar su pasaporte.",
+        "HOY SOLO SE ADMITE A CIUDADANOS DE ANDALUCÍA.",
+        "Deniegue la entrada a cualquier viajero extranjero.",
+        "Compruebe la fecha de caducidad y la fotografía."
+      ],
+      "rules": {
+        "citizensOnly": true,
+        "checkExpiry": true,
+        "checkIssuingCity": false,
+        "requireIdCard": false,
+        "requireEntryPermit": false,
+        "requireWorkPass": false,
+        "requireVaccine": false,
+        "allowFingerprint": false,
+        "allowScanner": false,
+        "allowDetain": false
+      },
+      "queue": [
+        { "type": "scripted", "id": "andaluza_dia1_legal" },
+        { "type": "scripted", "id": "extranjero_dia1_castilla" },
+        { "type": "scripted", "id": "curro_dia1" },
+        { "type": "procedural", "forceRegion": "ANDALUCIA", "discrepancy": "expired" },
+        { "type": "procedural", "forceRegion": "ANDALUCIA", "discrepancy": "none" },
+        { "type": "procedural", "forceRegion": "LEVANTE", "discrepancy": "none" }
+      ]
+    },
+    {
+      "day": 2,
+      "dateDisplay": "02.12.86",
+      "dateIso": "1986-12-02",
+      "shiftDurationSeconds": 120,
+      "headline": "APERTURA A REGIONES VECINAS Y ALERTA DE FALSIFICACIONES",
+      "newsSummary": "Se autoriza el paso de viajeros de Castilla, Levante, Lusitania, Estrecho, Galaica y Pirinea. Detectadas mafias de pasaportes falsos.",
+      "bulletinDirectives": [
+        "Extranjeros admitidos desde hoy con pasaporte en vigor.",
+        "NUEVO: Compruebe la CIUDAD EMISORA (EXP.) en el Manual.",
+        "Use el botón de INSPECCIÓN (!) para señalar errores e interrogar.",
+        "Los ciudadanos andaluces requieren Tarjeta de Identidad (DNI)."
+      ],
+      "rules": {
+        "citizensOnly": false,
+        "checkExpiry": true,
+        "checkIssuingCity": true,
+        "requireIdCard": true,
+        "requireEntryPermit": false,
+        "requireWorkPass": false,
+        "requireVaccine": false,
+        "allowFingerprint": false,
+        "allowScanner": false,
+        "allowDetain": false
+      },
+      "queue": [
+        { "type": "scripted", "id": "andaluz_dni_dia2" },
+        { "type": "scripted", "id": "curro_dia2_triana" },
+        { "type": "procedural", "forceRegion": "CASTILLA", "discrepancy": "invalid_city" },
+        { "type": "procedural", "forceRegion": "LUSITANIA", "discrepancy": "none" },
+        { "type": "procedural", "forceRegion": "ANDALUCIA", "discrepancy": "weight_mismatch" },
+        { "type": "procedural", "forceRegion": "ESTRECHO", "discrepancy": "photo_mismatch" }
+      ]
+    },
+    {
+      "day": 3,
+      "dateDisplay": "03.12.86",
+      "dateIso": "1986-12-03",
+      "shiftDurationSeconds": 130,
+      "headline": "EXIGIDO EL PERMISO DE ENTRADA PARA EXTRANJEROS",
+      "newsSummary": "El flujo migratorio obliga al MDA a instaurar el Permiso de Entrada oficial. La Guardia Fronteriza habilita el botón de detención.",
+      "bulletinDirectives": [
+        "Los extranjeros deben presentar PERMISO DE ENTRADA válido.",
+        "Verifique nombre, nº de pasaporte y caducidad entre documentos.",
+        "Compruebe la altura y el peso (báscula) en ciudadanos con DNI.",
+        "Puede DETENER a quien presente falsificaciones tras interrogar."
+      ],
+      "rules": {
+        "citizensOnly": false,
+        "checkExpiry": true,
+        "checkIssuingCity": true,
+        "requireIdCard": true,
+        "requireEntryPermit": true,
+        "requireWorkPass": false,
+        "requireVaccine": false,
+        "allowFingerprint": true,
+        "allowScanner": false,
+        "allowDetain": true
+      },
+      "queue": [
+        { "type": "scripted", "id": "javier_pareja_dia3" },
+        { "type": "scripted", "id": "elena_pareja_dia3" },
+        { "type": "scripted", "id": "dona_carmen_dia3" },
+        { "type": "procedural", "forceRegion": "LEVANTE", "discrepancy": "passport_num_mismatch" },
+        { "type": "procedural", "forceRegion": "GALAICA", "discrepancy": "none" },
+        { "type": "procedural", "forceRegion": "PIRINEA", "discrepancy": "missing_permit" }
+      ]
+    },
+    {
+      "day": 4,
+      "dateDisplay": "04.12.86",
+      "dateIso": "1986-12-04",
+      "shiftDurationSeconds": 140,
+      "headline": "PERMISOS DE TRABAJO Y RUMORES DE LA 'RED TARTESSOS'",
+      "newsSummary": "Una organización clandestina llamada Red Tartessos opera en Sierra Morena. Se refuerzan controles laborales y de contrabando.",
+      "bulletinDirectives": [
+        "Extranjeros con motivo 'Trabajo' requieren PERMISO DE TRABAJO.",
+        "Activado el ESCÁNER CORPORAL si detecta discrepancia de peso.",
+        "La toma de HUELLAS permite verificar identidades dudosas.",
+        "Reporte o detenga cualquier intento de contrabando."
+      ],
+      "rules": {
+        "citizensOnly": false,
+        "checkExpiry": true,
+        "checkIssuingCity": true,
+        "requireIdCard": true,
+        "requireEntryPermit": true,
+        "requireWorkPass": true,
+        "requireVaccine": false,
+        "allowFingerprint": true,
+        "allowScanner": true,
+        "allowDetain": true
+      },
+      "queue": [
+        { "type": "scripted", "id": "mateo_tartessos_dia4" },
+        { "type": "scripted", "id": "lucia_vega_dia4" },
+        { "type": "scripted", "id": "contrabandista_dia4" },
+        { "type": "procedural", "forceRegion": "CASTILLA", "discrepancy": "missing_work_pass" },
+        { "type": "procedural", "forceRegion": "LUSITANIA", "discrepancy": "none" },
+        { "type": "procedural", "forceRegion": "ANDALUCIA", "discrepancy": "height_mismatch" }
+      ]
+    },
+    {
+      "day": 5,
+      "dateDisplay": "05.12.86",
+      "dateIso": "1986-12-05",
+      "shiftDurationSeconds": 150,
+      "headline": "ALERTA SANITARIA Y AUDITORÍA DEL MINISTERIO",
+      "newsSummary": "Brote de Fiebre del Estrecho en la costa sur. El Inspector General Don Ramiro revisará hoy su expediente completo al cierre.",
+      "bulletinDirectives": [
+        "OBLIGATORIO: Certificado de Vacunación ('Fiebre del Estrecho').",
+        "Diplomáticos válidos solo con Autorización Diplomática sellada.",
+        "El Cabo Morales vigila cualquier irregularidad en cabina.",
+        "Último día antes de la evaluación definitiva de su puesto."
+      ],
+      "rules": {
+        "citizensOnly": false,
+        "checkExpiry": true,
+        "checkIssuingCity": true,
+        "requireIdCard": true,
+        "requireEntryPermit": true,
+        "requireWorkPass": true,
+        "requireVaccine": true,
+        "allowFingerprint": true,
+        "allowScanner": true,
+        "allowDetain": true
+      },
+      "queue": [
+        { "type": "scripted", "id": "curro_dia5_legal" },
+        { "type": "scripted", "id": "victor_saenz_dia5" },
+        { "type": "scripted", "id": "diplomatico_pirinea_dia5" },
+        { "type": "procedural", "forceRegion": "ESTRECHO", "discrepancy": "missing_vaccine" },
+        { "type": "procedural", "forceRegion": "GALAICA", "discrepancy": "none" },
+        { "type": "scripted", "id": "ramiro_audit_dia5" }
+      ]
+    }
+  ]
+}
