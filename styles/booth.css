@@ -1,4 +1,4 @@
-/* TOP EXTERIOR BAR (1140 x 206) */
+
 #exterior-zone {
     position: relative;
   width: 100%;
@@ -97,7 +97,6 @@
   font-size: 13px;
 }
 
-/* BOTTOM WORKSPACE (1140 x 434) */
 #workspace {
   position: relative;
   display: flex;
@@ -108,7 +107,6 @@
   background-repeat: no-repeat;
 }
 
-/* LEFT BOOTH COLUMN (356 x 434) */
 #booth-column {
   position: relative;
   width: 356px;
@@ -255,7 +253,6 @@
   image-rendering: pixelated;
 }
 
-/* CONSOLE (356 x 128) */
 #booth-console {
   position: relative;
   width: 356px;
@@ -335,7 +332,6 @@
   cursor: default;
 }
 
-/* SECONDARY TOOL BAR */
 #booth-tools-bar {
   position: absolute;
   left: 6px;
@@ -373,7 +369,6 @@
   cursor: not-allowed;
 }
 
-/* RIGHT DESK SURFACE (784 x 434) */
 #desk-surface {
   position: relative;
   width: 784px;
@@ -424,7 +419,6 @@
   max-width: 520px;
 }
 
-/* RETRACTABLE STAMP BAR */
 #stamp-bar {
   position: absolute;
   top: 20px;
