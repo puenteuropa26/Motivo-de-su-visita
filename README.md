@@ -2,7 +2,7 @@
 
 Videojuego 2D de inspección fronteriza ambientado en el Paso de Despeñaperros (Andalucía), inspirado en *Papers, Please* y desarrollado íntegramente en **HTML5, CSS3 y JavaScript Vanilla** siguiendo una arquitectura **Orientada a Objetos (POO)** sin motores ni librerías externas.
 
-- **Jugar online (GitHub Pages):** [Pega aquí tu enlace de GitHub Pages, ej. https://tu-usuario.github.io/Motivo-de-su-visita/]
+- **Jugar online (GitHub Pages):** (https://puenteuropa26.github.io/Motivo-de-su-visita/)
 
 ## Ambientación e historia
 Tras el Tratado de Córdoba de 1984, **Andalucía** controla su frontera norte en el **Paso de Despeñaperros**. A partir del 1 de diciembre de 1986, eres el Inspector de Cabina n.º 4 del **Ministerio de Admisiones de Andalucía (MDA)**.
