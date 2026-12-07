@@ -121,7 +121,7 @@ export class PassportDocument extends GameDocument {
              data-inspect-label="Nac.: ${t.birthDate}">${t.birthDate}</div>
         <div class="doc-field passport-sex"
              data-inspect-key="passport:sex"
-             data-inspect-label="Sexo: ${t.gender}">${t.gender}</div>
+             data-inspect-label="Sexo: ${t.gender === 'F' ? 'MUJER' : 'HOMBRE'}">${t.gender === 'F' ? 'F (MUJER)' : 'M (HOMBRE)'}</div>
         <div class="doc-field passport-city"
              data-inspect-key="passport:city"
              data-inspect-label="Exp.: ${t.city}">${t.city}</div>
@@ -203,6 +203,8 @@ export class IdCardDocument extends GameDocument {
       <div class="doc-field idcard-city">${t.city.toUpperCase()}</div>
       <div class="doc-field idcard-name"
            data-inspect-key="idcard:name"
+           data-inspect-label="Nombre DNI: ${t.name}">${t.name.toUpperCase()}</div>
+      <div class="doc-field idcard-sex">${t.gender === 'F' ? 'SEXO: MUJER' : 'SEXO: HOMBRE'}</div>
            data-inspect-label="Nombre DNI: ${t.name}">${t.name.toUpperCase()}</div>
       <div class="doc-field idcard-birth">${t.birthDate}</div>
       <div class="doc-field idcard-height"

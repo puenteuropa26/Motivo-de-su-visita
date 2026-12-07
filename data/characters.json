@@ -197,6 +197,24 @@
       "greeting": "¿Qué pasa, jefe? Aquí tiene el pasaporte y el DNI de Málaga. Todo fetén.",
       "discrepancy": { "type": "weight_mismatch", "field": "weightKg", "detail": "La báscula marca 93 kg frente a los 78 kg del DNI. Requiere escáner." }
     },
+
+        "lucio_mesa_dia4": {
+      "name": "Lucio Mesa",
+      "gender": "F",
+      "birthDate": "18.04.60",
+      "heightCm": 174,
+      "weightKg": 72,
+      "region": "ANDALUCIA",
+      "city": "Sevilla",
+      "passportNumber": "AN-74520",
+      "expiryDate": "22.11.89",
+      "expiryIso": "1989-11-22",
+      "portrait": { "sheet": "SheetM1.png", "index": 0 },
+      "greeting": "Buenas, inspector. Soy Lucio Mesa. Sé lo que está pensando al verme, pero mis papeles dicen la verdad: puede pasarme el escáner si lo necesita.",
+      "discrepancy": null,
+      "storyTag": "lucio_mesa"
+      
+    },
     "curro_dia5_legal": {
       "name": "Curro Navarro",
       "alias": "Curro El Guasa",

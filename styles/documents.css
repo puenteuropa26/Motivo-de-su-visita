@@ -323,6 +323,12 @@
   padding: 1px 3px;
 }
 
+.idcard-sex {
+  left: 98px;
+  top: 60px;
+  font-size: 9.5px;
+}
+
 .idcard-birth { left: 138px; top: 76px; font-size: 10px; }
 .idcard-height { left: 138px; top: 96px; font-size: 10px; }
 .idcard-weight { left: 138px; top: 116px; font-size: 10px; }

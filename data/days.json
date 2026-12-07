@@ -130,6 +130,7 @@
       "queue": [
         { "type": "scripted", "id": "mateo_tartessos_dia4" },
         { "type": "scripted", "id": "lucia_vega_dia4" },
+        { "type": "scripted", "id": "lucio_mesa_dia4" },
         { "type": "scripted", "id": "contrabandista_dia4" },
         { "type": "procedural", "forceRegion": "CASTILLA", "discrepancy": "missing_work_pass" },
         { "type": "procedural", "forceRegion": "LUSITANIA", "discrepancy": "none" },

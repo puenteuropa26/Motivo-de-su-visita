@@ -124,11 +124,15 @@ export class DeskController {
 
       this.returnZoneEl.classList.remove('drop-active');
 
+      let returned = false;
       if (doc.isReturnable && this.isOverReturnZone(ev.clientX, ev.clientY)) {
-        this.audio.playPaper();
         if (this.onDocumentReturned) {
-          this.onDocumentReturned(doc);
+          returned = this.onDocumentReturned(doc) === true;
         }
+      }
+
+      if (returned) {
+        this.audio.playPaper();
       } else {
         const clampedX = Math.max(0, Math.min(this.deskEl.offsetWidth - 80, doc.x));
         const clampedY = Math.max(0, Math.min(this.deskEl.offsetHeight - 60, doc.y));
