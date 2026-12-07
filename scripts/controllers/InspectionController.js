@@ -236,7 +236,6 @@ export class InspectionController {
 
   detain() {
     if (!this.currentTraveler || !this.currentTraveler.canBeDetained()) return;
-    this.audio.playSpeaker();
     if (this.onDetain) {
       this.onDetain();
     }
