@@ -213,7 +213,7 @@
       "greeting": "Buenas, inspector. Soy Lucio Mesa. Sé lo que está pensando al verme, pero mis papeles dicen la verdad: puede pasarme el escáner si lo necesita.",
       "discrepancy": null,
       "storyTag": "lucio_mesa"
-      
+
     },
     "curro_dia5_legal": {
       "name": "Curro Navarro",
@@ -290,6 +290,50 @@
       "greeting": "Inspector. Soy Don Ramiro, del Ministerio de Admisiones. Vengo a revisar su cabina y cerrar la auditoría de los 5 días.",
       "discrepancy": null,
       "storyTag": "ramiro_audit"
+    },
+    "chica_nota_dia5": {
+      "name": "Nerea Vázquez",
+      "gender": "F",
+      "birthDate": "15.07.65",
+      "heightCm": 164,
+      "weightKg": 55,
+      "region": "GALAICA",
+      "city": "Vigo",
+      "passportNumber": "GA-44108",
+      "expiryDate": "18.08.89",
+      "expiryIso": "1989-08-18",
+      "purpose": "Trabajo",
+      "duration": "30 días",
+      "occupation": "Camarera",
+      "vaccine": "Fiebre del Estrecho",
+      "vaccineDate": "15.11.86",
+      "helpNote": true,
+      "portrait": { "sheet": "SheetF1.png", "index": 2 },
+      "greeting": "Por favor, inspector... Lea esta nota en silencio antes de que pase el hombre que viene detrás de mí.",
+      "discrepancy": null,
+      "storyTag": "chica_nota"
+    },
+    "pepino_mesa_dia5": {
+      "name": "Pepino Mesa",
+      "alias": "La Pepino",
+      "gender": "M",
+      "birthDate": "21.03.53",
+      "heightCm": 176,
+      "weightKg": 85,
+      "region": "CASTILLA",
+      "city": "Madrid",
+      "passportNumber": "CS-69690",
+      "expiryDate": "11.11.89",
+      "expiryIso": "1989-11-11",
+      "purpose": "Negocios",
+      "duration": "15 días",
+      "vaccine": "Fiebre del Estrecho",
+      "vaccineDate": "10.11.86",
+      "brothelFlyer": true,
+      "portrait": { "sheet": "SheetM1.png", "index": 3 },
+      "greeting": "Hola, guapo... Soy Pepino Mesa, pero en la noche todos me llaman 'La Pepino'. Regento el club 'Los Lagos' en Cádiz: toma mi tarjetita, cariño, si te pasas luego tienes copa y lo que surja gratis. Venga, séllame rápido que me esperan mis chicas.",
+      "discrepancy": null,
+      "storyTag": "pepino_mesa"
     }
   },
   "pools": {

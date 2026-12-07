@@ -49,6 +49,8 @@ export class Traveler {
     this.vaccineDate = data.vaccineDate || '10.11.86';
     this.hasContraband = data.hasContraband || null;
     this.secretNote = data.secretNote || null;
+    this.helpNote = Boolean(data.helpNote);
+    this.brothelFlyer = Boolean(data.brothelFlyer);
     this.bribeAmount = data.bribeAmount || 0;
     this.storyTag = data.storyTag || null;
     this.greeting = data.greeting || 'Buenos días, inspector. Aquí tiene mis documentos.';

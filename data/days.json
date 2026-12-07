@@ -164,6 +164,8 @@
       },
       "queue": [
         { "type": "scripted", "id": "curro_dia5_legal" },
+        { "type": "scripted", "id": "chica_nota_dia5" },
+        { "type": "scripted", "id": "pepino_mesa_dia5" },
         { "type": "scripted", "id": "victor_saenz_dia5" },
         { "type": "scripted", "id": "diplomatico_pirinea_dia5" },
         { "type": "procedural", "forceRegion": "ESTRECHO", "discrepancy": "missing_vaccine" },

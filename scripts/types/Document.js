@@ -391,3 +391,38 @@ export class SecretNoteDocument extends GameDocument {
     `;
   }
 }
+export class HelpNoteDocument extends GameDocument {
+  constructor({ x = 310, y = 40 } = {}) {
+    super({
+      id: `doc_help_note_${Date.now()}`,
+      type: 'help-note',
+      title: 'Nota de auxilio',
+      width: 240,
+      height: 240,
+      x,
+      y
+    });
+  }
+
+  renderInnerHtml() {
+    return `<div class="doc-sprite-bg" style="background-image: url('assets/images/es/papers/ayuda_pepino.png')"></div>`;
+  }
+}
+
+export class BrothelFlyerDocument extends GameDocument {
+  constructor({ x = 310, y = 60 } = {}) {
+    super({
+      id: `doc_brothel_flyer_${Date.now()}`,
+      type: 'brothel-flyer',
+      title: 'Tarjeta Los Lagos',
+      width: 240,
+      height: 160,
+      x,
+      y
+    });
+  }
+
+  renderInnerHtml() {
+    return `<div class="doc-sprite-bg" style="background-image: url('assets/images/es/papers/los_lagos.png')"></div>`;
+  }
+}

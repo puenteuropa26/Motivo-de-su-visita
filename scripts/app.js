@@ -1,8 +1,10 @@
 import {
+  BrothelFlyerDocument,
   BulletinDocument,
   CitationDocument,
   DiplomaticAuthDocument,
   EntryPermitDocument,
+  HelpNoteDocument,
   IdCardDocument,
   PassportDocument,
   SecretNoteDocument,
@@ -399,6 +401,15 @@ class Game {
       const note = new SecretNoteDocument({ noteData: traveler.secretNote, x: 290, y: 45 });
       this.desk.addDocument(note);
     }
+     if (traveler.helpNote) {
+   const helpDoc = new HelpNoteDocument({ x: 310, y: 40 });
+   this.desk.addDocument(helpDoc);
+ }
+
+ if (traveler.brothelFlyer) {
+   const flyerDoc = new BrothelFlyerDocument({ x: 310, y: 60 });
+   this.desk.addDocument(flyerDoc);
+ }
   }
 
   handlePassportStamped(verdict) {
@@ -483,6 +494,10 @@ class Game {
       this.dayCtrl.stats.penalties;
     this.els.hudCredits.textContent = String(displayCredits);
     this.els.hudCitations.textContent = String(this.dayCtrl.stats.citations);
+
+    if (traveler.storyTag === 'pepino_mesa' && (action === 'DENIED' || action === 'DETAINED')) {
+   this.showGuardMessage('Cabo Morales: ¡Bien hecho! Hemos protegido a esas chicas de "La Pepino".');
+ }
   }
 
   recordStoryOutcome(traveler, action) {
