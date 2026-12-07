@@ -48,4 +48,4 @@ Después abre `http://localhost:8080` en el navegador.
 
 ## Créditos de assets
 - **Sprites 2D:** Basados en los recursos visuales de *Papers, Please* © 2013 Lucas Pope (extracción original de sprites por `puggsoy`, adaptados y editados manualmente para esta práctica educativa).
-- **Efectos de sonido (`/assets/sounds/`):** Obtenidos de [escribe aquí la web o pack que usaste, ej. Pixabay / Freesound (CC0) / Kenney.nl].
+- **Efectos de sonido (`/assets/sounds/`):** Obtenidos de (https://sounds.spriters-resource.com/pc_computer/papersplease/asset/396178/?__cf_chl_tk=Ct47q4WHGRfpiUPX1ey-WE4BoDp4wTztd2Vyg7T9EFIAJxCvmgwL1G_t1vD_0Fd2b9IDSY8TrtuGtUC6Cx5rKehUTjnagS0XhhO-6AXICbIoWOx_OrAjtGk5gHU6PbqkcWS6IrsCt7mr735O3QiMxbwWCmPZgw)
